@@ -1,0 +1,209 @@
+/* Reservation layout, pre-order checklist, totals, receipt, and print styles. */
+
+/* Main reservation layout */
+.reservation-layout {
+    grid-template-columns: .75fr 1.25fr;
+    align-items: start;
+}
+
+.reservation-intro {
+    position: sticky;
+    top: 120px;
+}
+
+.reservation-intro h2 {
+    font-size: 58px;
+}
+
+.reserve-hero {
+    background:
+        linear-gradient(90deg, #17271f, #17271fe8),
+        url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=85")
+        center/cover;
+}
+
+/* Pre-order heading */
+.preorder-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+}
+
+.preorder-head h4 {
+    font: 600 22px var(--serif);
+}
+
+/* Pre-order menu cards */
+#preorder-menu.checklist-menu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 18px 0 24px;
+    align-items: stretch;
+}
+
+#preorder-menu .preorder-check-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    min-width: 0;
+    min-height: 126px;
+    margin: 0;
+    padding: 16px;
+    background: #f8f6f1;
+    border: 1px solid #e3dacb;
+    border-radius: 8px;
+}
+
+/* Checkbox and item information */
+#preorder-menu .preorder-item-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+}
+
+#preorder-menu .preorder-item-top input[type="checkbox"] {
+    flex: 0 0 17px;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: #17271f;
+}
+
+#preorder-menu .preorder-item-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    margin: 0;
+    color: #30291f;
+    font-size: 12px;
+    line-height: 1.4;
+    letter-spacing: 0;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+#preorder-menu .preorder-item-info strong {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+#preorder-menu .preorder-item-info small {
+    color: #8c877d;
+    font-size: 10px;
+    font-weight: 400;
+}
+
+/* Price and quantity controls */
+#preorder-menu .preorder-item-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #e7dfd3;
+}
+
+#preorder-menu .preorder-price {
+    color: #8a7046;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+#preorder-menu .preorder-quantity {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+}
+
+#preorder-menu .preorder-quantity button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 1px solid #c5a46d;
+    border-radius: 4px;
+    background: #17271f;
+    color: #f4f0e7;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+#preorder-menu .preorder-quantity button:hover {
+    background: #8a7046;
+}
+
+#preorder-menu .preorder-quantity output {
+    min-width: 16px;
+    color: #30291f;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* Receipt actions */
+.receipt-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* Tablet and smaller screens */
+@media (max-width: 900px) {
+    .reservation-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .reservation-intro {
+        position: static;
+    }
+}
+
+/* Mobile layout */
+@media (max-width: 700px) {
+    #preorder-menu.checklist-menu {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .receipt-actions .btn {
+        width: 100%;
+    }
+}
+
+/* Print receipt only */
+@media print {
+    body * {
+        visibility: hidden !important;
+    }
+
+    .receipt,
+    .receipt * {
+        visibility: visible !important;
+    }
+
+    .receipt {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none;
+    }
+
+    .site-header,
+    .site-footer,
+    #print-receipt {
+        display: none !important;
+    }
+}
