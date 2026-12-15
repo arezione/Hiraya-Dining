@@ -1,118 +1,323 @@
 <!-- Reservations page: booking form, sample availability, pre-order, and fee preview. -->
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width,initial-scale=1">
-        <title>Reservations | HIRAYA DINING</title>
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&amp;family=Montserrat:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="resources/style.css">
-        <link rel="stylesheet" href="resources/responsive.css">
-        <link rel="stylesheet" href="resources/reservations.css">
-        <link rel="stylesheet" href="resources/chatbot.css">
-        <script>
-if (sessionStorage.getItem("hirayaCustomerSession") !== "signed-in") {
-  sessionStorage.setItem("hirayaCustomerReturn", "reservations.html");
-  window.location.replace("customer-login.html");
-}
-</script>
-    </head>
-    <body data-page="reservations">
-        <div id="site-header"></div>
-        <main>
-            <section class="page-hero reserve-hero">
-                <p class="eyebrow gold">YOUR TABLE AWAITS</p>
-                <h1>Make room for<br><em>something special.</em></h1>
-                <p>Reserve your table and enjoy a seamless dining experience.</p>
-            </section>
-            <section class="section reservation-layout">
-                <div class="reservation-intro">
-                    <p class="eyebrow">RESERVE WITH HIRAYA</p>
-                    <h2>A little planning.<br><em>A lovely evening.</em></h2>
-                    <p>Choose a branch, date, time, and table preference. Availability is simulated in this browser and is not shared between customers or devices.</p>
-                    <div class="fee-note"><strong>₱150.00</strong><span>NON-REFUNDABLE RESERVATION FEE</span></div>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Reservations | HIRAYA DINING</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&amp;family=Montserrat:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="responsive.css">
+    <link rel="stylesheet" href="reservation.css">
+    <link rel="stylesheet" href="chatbot.css">
+
+    <script>
+        if (sessionStorage.getItem("hirayaCustomerSession") !== "signed-in") {
+            sessionStorage.setItem("hirayaCustomerReturn", "reservations.html");
+            window.location.replace("customer-login.html");
+        }
+    </script>
+</head>
+
+<body data-page="reservations">
+
+    <div id="site-header"></div>
+
+    <main>
+
+        <section class="page-hero reserve-hero">
+            <p class="eyebrow gold">YOUR TABLE AWAITS</p>
+            <h1>Make room for<br><em>something special.</em></h1>
+            <p>Reserve your table and enjoy a seamless dining experience.</p>
+        </section>
+
+        <section class="section reservation-layout">
+
+            <div class="reservation-intro">
+                <p class="eyebrow">RESERVE WITH HIRAYA</p>
+                <h2>A little planning.<br><em>A lovely evening.</em></h2>
+                <p>
+                    Choose a branch, date, time, and table preference.
+                    Availability is simulated in this browser and is not
+                    shared between customers or devices.
+                </p>
+
+                <div class="fee-note">
+                    <strong>₱150.00</strong>
+                    <span>NON-REFUNDABLE RESERVATION FEE</span>
                 </div>
-                <form id="reservation-form" class="form-card">
-                    <h3>Your details</h3>
-                    <div class="form-grid">
-                        <label>Full Name *<input name="name" required autocomplete="name"></label>
-                        <label>Mobile Number *<input name="mobile" required type="tel" autocomplete="tel"></label>
-                        <label>Email Address *<input name="email" required type="email" autocomplete="email"></label>
-                        <label>Branch *<select name="branch" required><option value="">Choose branch</option><option>Hiraya Dining — Vermosa, Cavite</option><option>Hiraya Dining — BGC</option></select></label>
-                        <label>Reservation Date *<input name="date" id="reservation-date" type="date" required></label>
-                        <label>Reservation Time *<select name="time" required><option value="">Choose time</option><option>11:00 AM</option><option>12:00 PM</option><option>1:00 PM</option><option>2:00 PM</option><option>5:00 PM</option><option>6:00 PM</option><option>7:00 PM</option><option>8:00 PM</option><option>9:00 PM</option></select></label>
-                        <label>Number of Guests *<input name="guests" type="number" min="1" max="12" value="2" required></label>
-                        <label>Preferred Table *<select name="table" id="table-select" required><option value="">Select branch first</option></select></label>
+            </div>
+
+            <form id="reservation-form" class="form-card">
+
+                <h3>Your details</h3>
+
+                <div class="form-grid">
+                    <label>
+                        Full Name *
+                        <input name="name" required autocomplete="name">
+                    </label>
+
+                    <label>
+                        Mobile Number *
+                        <input name="mobile" required type="tel" autocomplete="tel">
+                    </label>
+
+                    <label>
+                        Email Address *
+                        <input name="email" required type="email" autocomplete="email">
+                    </label>
+
+                    <label>
+                        Branch *
+                        <select name="branch" required>
+                            <option value="">Choose branch</option>
+                            <option>Hiraya Dining — Vermosa, Cavite</option>
+                            <option>Hiraya Dining — BGC</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Reservation Date *
+                        <input name="date" id="reservation-date" type="date" required>
+                    </label>
+
+                    <label>
+                        Reservation Time *
+                        <select name="time" required>
+                            <option value="">Choose time</option>
+                            <option>11:00 AM</option>
+                            <option>12:00 PM</option>
+                            <option>1:00 PM</option>
+                            <option>2:00 PM</option>
+                            <option>5:00 PM</option>
+                            <option>6:00 PM</option>
+                            <option>7:00 PM</option>
+                            <option>8:00 PM</option>
+                            <option>9:00 PM</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Number of Guests *
+                        <input name="guests" type="number" min="1" max="12" value="2" required>
+                    </label>
+
+                    <label>
+                        Preferred Table *
+                        <select name="table" id="table-select" required>
+                            <option value="">Select branch first</option>
+                        </select>
+                    </label>
+                </div>
+
+                <div id="availability-message" class="notice" aria-live="polite">
+                    Select a branch, date, and time to view sample table availability.
+                </div>
+
+                <div id="alternatives" class="alternatives"></div>
+
+                <label>
+                    Reservation duration
+                    <select name="duration">
+                        <option value="2">2 hours</option>
+                        <option value="3">3 hours</option>
+                    </select>
+                </label>
+
+                <h3>Food allergies</h3>
+
+                <fieldset>
+                    <legend>Do you have any food allergies?</legend>
+
+                    <div class="check-grid">
+                        <label>
+                            <input type="checkbox" name="allergy" value="No known allergies" checked>
+                            No known allergies
+                        </label>
+
+                        <label>
+                            <input type="checkbox" name="allergy" value="Peanuts">
+                            Peanuts
+                        </label>
+
+                        <label>
+                            <input type="checkbox" name="allergy" value="Seafood">
+                            Seafood
+                        </label>
+
+                        <label>
+                            <input type="checkbox" name="allergy" value="Shellfish">
+                            Shellfish
+                        </label>
+
+                        <label>
+                            <input type="checkbox" name="allergy" value="Dairy">
+                            Dairy
+                        </label>
+
+                        <label>
+                            <input type="checkbox" name="allergy" value="Eggs">
+                            Eggs
+                        </label>
+
+                        <label>
+                            <input type="checkbox" name="allergy" value="Gluten">
+                            Gluten
+                        </label>
+
+                        <label>
+                            <input type="checkbox" name="allergy" value="Soy">
+                            Soy
+                        </label>
+
+                        <label>
+                            <input type="checkbox" name="allergy" value="Other" id="allergy-other">
+                            Other
+                        </label>
                     </div>
-                    <div id="availability-message" class="notice" aria-live="polite">Select a branch, date, and time to view sample table availability.</div>
-                    <div id="alternatives" class="alternatives"></div>
-                    <label>Reservation duration<select name="duration"><option value="2">2 hours</option><option value="3">3 hours</option></select></label>
-                    <h3>Food allergies</h3>
+
+                    <input
+                        class="hidden"
+                        id="allergy-other-text"
+                        placeholder="Please specify other allergy"
+                    >
+                </fieldset>
+
+                <p class="disclaimer">
+                    Please inform restaurant staff of any food allergies before dining.
+                    Although precautions are taken, cross-contact may still occur.
+                </p>
+
+                <label>
+                    Special Requests
+                    <textarea
+                        name="requests"
+                        rows="3"
+                        placeholder="Celebration, accessibility needs, or other requests"
+                    ></textarea>
+                </label>
+
+                <h3>Would you like to pre-order your food and drinks?</h3>
+
+                <div class="radio-row">
+                    <label>
+                        <input type="radio" name="preorder" value="yes">
+                        YES, I want to pre-order.
+                    </label>
+
+                    <label>
+                        <input type="radio" name="preorder" value="no" checked>
+                        NO, I will order at the restaurant.
+                    </label>
+                </div>
+
+                <div id="preorder-area" class="hidden">
+
+                    <div class="preorder-head">
+                        <h4>Choose food and drinks</h4>
+                        <input id="preorder-search" placeholder="Find an item...">
+                    </div>
+
+                    <p class="small-note">
+                        Tick the items you want. Set the quantity and see each item
+                        price before submitting.
+                    </p>
+
+                    <div id="preorder-menu" class="preorder-menu checklist-menu"></div>
+
+                    <h4>Your selected items</h4>
+                    <div id="order-summary"></div>
+
+                </div>
+
+                <div id="fee-payment-area" class="hidden">
+
+                    <h3>Fee &amp; payment preview</h3>
+
+                    <div class="totals">
+                        <div>
+                            <span>Food and drinks subtotal</span>
+                            <strong id="food-subtotal">₱0.00</strong>
+                        </div>
+
+                        <div>
+                            <span>Service fee (6%)</span>
+                            <strong id="service-fee">₱0.00</strong>
+                        </div>
+
+                        <div>
+                            <span>Reservation fee</span>
+                            <strong>₱150.00</strong>
+                        </div>
+
+                        <div class="total-line">
+                            <span>Final total</span>
+                            <strong id="final-total">₱150.00</strong>
+                        </div>
+                    </div>
+
                     <fieldset>
-                        <legend>Do you have any food allergies?</legend>
-                        <div class="check-grid">
-                            <label><input type="checkbox" name="allergy" value="No known allergies" checked> No known allergies</label>
-                            <label><input type="checkbox" name="allergy" value="Peanuts"> Peanuts</label>
-                            <label><input type="checkbox" name="allergy" value="Seafood"> Seafood</label>
-                            <label><input type="checkbox" name="allergy" value="Shellfish"> Shellfish</label>
-                            <label><input type="checkbox" name="allergy" value="Dairy"> Dairy</label>
-                            <label><input type="checkbox" name="allergy" value="Eggs"> Eggs</label>
-                            <label><input type="checkbox" name="allergy" value="Gluten"> Gluten</label>
-                            <label><input type="checkbox" name="allergy" value="Soy"> Soy</label>
-                            <label><input type="checkbox" name="allergy" value="Other" id="allergy-other"> Other</label>
+                        <legend>Select payment method</legend>
+
+                        <div class="radio-row">
+                            <label>
+                                <input type="radio" name="payment" value="Credit/Debit Card" required>
+                                Credit/Debit Card
+                            </label>
+
+                            <label>
+                                <input type="radio" name="payment" value="QR Payment" required>
+                                QR Payment
+                            </label>
                         </div>
-                        <input class="hidden" id="allergy-other-text" placeholder="Please specify other allergy">
+
+                        <p class="disclaimer">
+                            Payment interface preview only. Actual payment processing
+                            is not enabled. Do not enter card details.
+                        </p>
                     </fieldset>
-                    <p class="disclaimer">Please inform restaurant staff of any food allergies before dining. Although precautions are taken, cross-contact may still occur.</p>
-                    <label>Special Requests<textarea name="requests" rows="3" placeholder="Celebration, accessibility needs, or other requests"></textarea></label>
-                    <h3>Would you like to pre-order your food and drinks?</h3>
-                    <div class="radio-row">
-                        <label><input type="radio" name="preorder" value="yes"> YES, I want to pre-order.</label>
-                        <label><input type="radio" name="preorder" value="no" checked> NO, I will order at the restaurant.</label>
-                    </div>
-                    <div id="preorder-area" class="hidden">
-                        <div class="preorder-head">
-                            <h4>Choose food and drinks</h4>
-                            <input id="preorder-search" placeholder="Find an item...">
-                        </div>
-                        <p class="small-note">Tick the items you want. Set the quantity and see each item price before submitting.</p>
-                        <div id="preorder-menu" class="preorder-menu checklist-menu"></div>
-                        <h4>Your selected items</h4>
-                        <div id="order-summary"></div>
-                    </div>
-                    <div id="fee-payment-area" class="hidden">
-                        <h3>Fee & payment preview</h3>
-                        <div class="totals">
-                            <div><span>Food and drinks subtotal</span><strong id="food-subtotal">₱0.00</strong></div>
-                            <div><span>Service fee (6%)</span><strong id="service-fee">₱0.00</strong></div>
-                            <div><span>Reservation fee</span><strong>₱150.00</strong></div>
-                            <div class="total-line"><span>Final total</span><strong id="final-total">₱150.00</strong></div>
-                        </div>
-                        <fieldset>
-                            <legend>Select payment method</legend>
-                            <div class="radio-row">
-                                <label><input type="radio" name="payment" value="Credit/Debit Card" required> Credit/Debit Card</label>
-                                <label><input type="radio" name="payment" value="QR Payment" required> QR Payment</label>
-                            </div>
-                            <p class="disclaimer">Payment interface preview only. Actual payment processing is not enabled. Do not enter card details.</p>
-                        </fieldset>
-                    </div>
-                    <button class="btn btn-gold btn-full" type="submit">REVIEW RESERVATION</button>
-                    <p class="small-note">Review your reservation details before submitting.</p>
-                </form>
-            </section>
-            <section id="confirmation" class="section hidden">
-                <div class="receipt" id="receipt"></div>
-                <div class="receipt-actions center"><button id="print-receipt" class="btn btn-dark" type="button">PRINT RECEIPT</button> <button id="done-reservation" class="btn btn-gold" type="button">DONE · NEW RESERVATION</button></div>
-            </section>
-        </main>
-        <div id="site-footer"></div>
-        <script src="resources/main.js"></script>
-        <script src="resources/customer-auth.js"></script>
-        <script src="resources/menu.js"></script>
-        <script src="resources/reservations.js"></script>
-        <script src="resources/chatbot.js"></script>
-    </body>
+
+                </div>
+
+                <button class="btn btn-gold btn-full" type="submit">
+                    REVIEW RESERVATION
+                </button>
+
+                <p class="small-note">
+                    Review your reservation details before submitting.
+                </p>
+
+            </form>
+        </section>
+
+        <section id="confirmation" class="section hidden">
+            <div class="receipt" id="receipt"></div>
+
+            <div class="receipt-actions center">
+                <button id="print-receipt" class="btn btn-dark" type="button">
+                    PRINT RECEIPT
+                </button>
+
+                <button id="done-reservation" class="btn btn-gold" type="button">
+                    DONE · NEW RESERVATION
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="site-footer"></div>
+
+    <script src="main.js"></script>
+    <script src="customer-auth.js"></script>
+    <script src="menu.js"></script>
+    <script src="reservations.js"></script>
+    <script src="chatbot.js"></script>
+
+</body>
 </html>
